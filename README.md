@@ -36,31 +36,32 @@ Open one or multiple independent Side Chat tabs from the Right Sidebar `+` / Sta
 
 ---
 
-## Quick Start / 快速开始
+## Quick Start / 一键安装
 
-### 1. Clone & Build
+### Option 1: One-click install via DSH CLI (Recommended / 推荐)
+
+Install directly from GitHub into your `web` profile (prebuilt `lib/` is included, no build approval needed):
+
+```bash
+dsh plugin --profile web add github:ziyu-agile/dsh-plugin-side-chat
+dsh web
+```
+
+To uninstall:
+
+```bash
+dsh plugin --profile web remove dsh-plugin-side-chat
+```
+
+### Option 2: Local Development (`--patch`)
 
 ```bash
 git clone https://github.com/ziyu-agile/dsh-plugin-side-chat.git
 cd dsh-plugin-side-chat
 pnpm install
 pnpm run build
-```
-
-### 2. Configure `cordis.patch.yml`
-
-Update `cordis.patch.yml` with the absolute path to your local `lib/index.js`:
-
-```yaml
-- insert:
-    - id: side-chat
-      name: '/absolute/path/to/dsh-plugin-side-chat/lib/index.js'
-```
-
-### 3. Boot DSH Web with the Plugin
-
-```bash
-dsh web --patch ./cordis.patch.yml
+dsh plugin --profile web add .
+dsh web
 ```
 
 Open the printed DSH Web URL:

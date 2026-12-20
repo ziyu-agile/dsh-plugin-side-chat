@@ -1,7 +1,25 @@
 {
   "name": "dsh-plugin-side-chat",
   "version": "0.1.0",
-  "description": "Right-sidebar independent Agent Side Chat plugin for DeepSeek Harness with optional read-only main session context",
+  "description": "Right-sidebar independent Agent Side Chat plugin for DeepSeek Harness with read-only main session context and Ask in Side Chat",
+  "author": "ziyu-agile",
+  "homepage": "https://github.com/ziyu-agile/dsh-plugin-side-chat#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ziyu-agile/dsh-plugin-side-chat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ziyu-agile/dsh-plugin-side-chat/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "dsh",
+    "side-chat",
+    "sidebar",
+    "agent"
+  ],
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -9,7 +27,13 @@
     "./client": "./lib/client.js",
     "./package.json": "./package.json"
   },
+  "engines": {
+    "dsh": ">=0.2.0 <0.3.0"
+  },
   "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "inject": [
@@ -30,7 +54,9 @@
     "lib/client.js",
     "lib/client.js.map",
     "cordis.patch.yml",
-    "README.md"
+    "docs/assets/icon.svg",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

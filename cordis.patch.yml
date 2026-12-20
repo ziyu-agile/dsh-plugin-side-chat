@@ -1,5 +1,5 @@
-# Load the local Side Chat plugin into DSH Web:
-#   dsh web --patch /Users/ziyu/deepseekHarness/dsh-plugin-side-chat/cordis.patch.yml
+# Bundle patch layer applied automatically when installed via `dsh plugin add`:
+#   dsh plugin --profile web add github:ziyu-agile/dsh-plugin-side-chat
 - insert:
     - id: side-chat
-      name: '/Users/ziyu/deepseekHarness/dsh-plugin-side-chat/lib/index.js'
+      name: dsh-plugin-side-chat
