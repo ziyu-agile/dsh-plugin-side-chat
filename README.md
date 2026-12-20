@@ -3,7 +3,10 @@
   <h1>dsh-plugin-side-chat</h1>
   <p>
     <strong>Side Chat for DeepSeek Harness (DSH)</strong><br />
-    在主会话旁随时开启独立 Agent 侧边对话，带入只读上下文，划词一键追问，不污染主会话。
+    Spin up independent Agent chats in the right sidebar with read-only main session context &amp; one-click <em>Ask in Side Chat</em> — zero pollution to your main conversation.
+  </p>
+  <p>
+    <strong>English</strong> | <a href="README.zh.md">中文</a>
   </p>
   <p>
     <a href="https://github.com/ziyu-agile/dsh-plugin-side-chat/releases"><img src="https://img.shields.io/github/v/release/ziyu-agile/dsh-plugin-side-chat?style=flat-square&color=4d6bfe" alt="Release" /></a>
@@ -14,14 +17,14 @@
 
 ---
 
-## 一键安装 / Quick Install
+## Quick Install
 
 ```bash
 dsh plugin --profile web add github:ziyu-agile/dsh-plugin-side-chat
 dsh web
 ```
 
-卸载：
+To uninstall:
 
 ```bash
 dsh plugin --profile web remove dsh-plugin-side-chat
@@ -29,49 +32,49 @@ dsh plugin --profile web remove dsh-plugin-side-chat
 
 ---
 
-## 使用场景 / Showcase
+## Showcase
 
-### 1. 主会话划词 → `Ask in Side Chat`
+### 1. Select text in main chat → `Ask in Side Chat`
 
-在主会话中选中任意文字，点击浮条中的 **Ask in Side Chat**，右侧边栏会自动打开一个独立的 Side Chat Tab，并将选中的片段以原生蓝色引用插入输入框，直接追问且完全不影响主会话上下文。
+Highlight any phrase in the main conversation and click **Ask in Side Chat** next to **Quote text**. A dedicated Side Chat tab opens on the right with the selected excerpt automatically inserted as a native blue quote in the composer.
 
 <p align="center">
-  <img src="docs/assets/ask-in-side-chat.png" alt="Ask in Side Chat" width="100%" />
+  <img src="docs/assets/case1-ask-in-side-chat.png" alt="Ask in Side Chat" width="100%" />
 </p>
 
-### 2. 右侧边栏一键新建多个独立 Side Chat
+### 2. Open multiple independent Side Chats from the Right Sidebar
 
-点击右侧边栏的 **Side Chat** 按钮（或按快捷键 `⌥⌘S` / `Ctrl+Alt+S`），可随时为当前主会话打开一个或多个并排的独立 Side Chat Tab，自动继承主会话所属项目 Workspace，刷新页面不丢失。
+Click **Side Chat** in the Right Sidebar Start view (or press `⌥⌘S` / `Ctrl+Alt+S`) to launch one or more independent Side Chat tabs side-by-side. Each tab automatically inherits the main session's workspace and persists across reloads.
 
 <p align="center">
-  <img src="docs/assets/new-side-chat.png" alt="New Side Chat" width="100%" />
+  <img src="docs/assets/case2-new-side-chat.png" alt="New Side Chat" width="100%" />
 </p>
 
 ---
 
-## 核心特性 / Features
+## Features
 
-| 特性 | 说明 |
+| Feature | Description |
 |---|---|
-| **完整独立 Agent** | 复用 DSH 原生 Session / Agent 与嵌入式对话界面，支持流式输出、代码渲染、工具调用与权限审批 |
-| **只读主会话上下文** | 通过 `ctx.systemPrompt.context` 动态注入主会话只读摘要，Side Chat 理解主会话讨论内容，但绝不写入主会话 |
-| **划词追问** | 挂载到 DSH 原生 `conversation.chat.selection-actions` 槽位，主会话划词即可 `Ask in Side Chat` |
-| **多 Tab & 按项目隔离** | 支持右侧边栏同时开启多个 Side Chat Tab，自动继承主会话 Workspace，严格按主会话隔离持久化 |
-| **零额外侵入 UI** | 复用 DSH 原生右侧边栏 Tab 栏与主题 Token，深浅色模式无缝贴合 |
+| **Full Independent Agent** | Reuses DSH's native Session, Agent loop, and embedded Conversation UI with streaming markdown, tool calls, and approvals |
+| **Read-Only Main Context** | Dynamically injects a bounded read-only digest of the main conversation via `ctx.systemPrompt.context` without ever modifying the main session |
+| **Ask in Side Chat** | Registers into DSH's native `conversation.chat.selection-actions` slot right beside **Quote text** |
+| **Multi-Tab & Workspace-Scoped** | Supports multiple Side Chat tabs per main session, auto-inherits the project workspace, and isolates persistence by main session |
+| **Native Minimal UI** | Sits directly inside DSH's Right Sidebar tab strip using `--dsw-*` design tokens for seamless light/dark theming |
 
 ---
 
-## 本地开发 / Development
+## Development
 
 ```bash
 git clone https://github.com/ziyu-agile/dsh-plugin-side-chat.git
 cd dsh-plugin-side-chat
 pnpm install
-pnpm run build     # 构建 lib/index.js (Host) 与 lib/client.js (Web Client)
-pnpm test          # 运行单元测试与 Host API 集成测试
+pnpm run build     # Builds lib/index.js (Host) and lib/client.js (Web Client)
+pnpm test          # Runs unit and Host API integration tests
 ```
 
-将本地开发版本链接到 DSH Web profile：
+Link your local checkout into the DSH `web` profile:
 
 ```bash
 dsh plugin --profile web add .
