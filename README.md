@@ -41,7 +41,7 @@ Open one or multiple independent Side Chat tabs from the Right Sidebar `+` / Sta
 ### 1. Clone & Build
 
 ```bash
-git clone https://github.com/linyun-agile/dsh-plugin-side-chat.git
+git clone https://github.com/ziyu-agile/dsh-plugin-side-chat.git
 cd dsh-plugin-side-chat
 pnpm install
 pnpm run build
