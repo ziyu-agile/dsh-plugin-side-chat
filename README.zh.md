@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="docs/assets/icon.svg" alt="dsh-plugin-side-chat" width="64" height="64" />
+  <img src="https://raw.githubusercontent.com/ziyu-agile/dsh-plugin-side-chat/main/docs/assets/icon.svg" alt="dsh-plugin-side-chat" width="64" height="64" />
   <h1>dsh-plugin-side-chat</h1>
   <p>
     <strong>DeepSeek Harness (DSH) 右侧边栏侧边对话插件</strong><br />
     在主会话旁随时开启独立 Agent 侧边对话，自动带入主会话只读上下文，支持划词一键追问，完全不污染主会话。
   </p>
   <p>
-    <a href="README.md">English</a> | <strong>中文</strong>
+    <a href="https://github.com/ziyu-agile/dsh-plugin-side-chat/blob/main/README.md">English</a> | <strong>中文</strong>
   </p>
   <p>
     <a href="https://github.com/ziyu-agile/dsh-plugin-side-chat/releases"><img src="https://img.shields.io/github/v/release/ziyu-agile/dsh-plugin-side-chat?style=flat-square&color=4d6bfe" alt="Release" /></a>
@@ -44,7 +44,7 @@ dsh plugin --profile web remove @ziyu-swift/dsh-side-chat
 在主会话中选中任意文字，点击浮条中 **Quote** 右侧的 **Ask in Side Chat**，右侧边栏会自动打开独立的 Side Chat Tab，并将选中内容以原生蓝色引用插入输入框，直接追问且完全不影响主会话上下文。
 
 <p align="center">
-  <img src="docs/assets/case1-ask-in-side-chat.png" alt="Ask in Side Chat" width="100%" />
+  <img src="https://raw.githubusercontent.com/ziyu-agile/dsh-plugin-side-chat/main/docs/assets/case1-ask-in-side-chat.png" alt="Ask in Side Chat" width="100%" />
 </p>
 
 ### 2. 右侧边栏一键新建多个独立 Side Chat
@@ -52,7 +52,7 @@ dsh plugin --profile web remove @ziyu-swift/dsh-side-chat
 点击右侧边栏启动页中的 **Side Chat** 按钮（或按快捷键 `⌥⌘S` / `Ctrl+Alt+S`），可随时为当前主会话并排开启多个独立 Side Chat Tab，自动继承主会话所属项目 Workspace，刷新页面不丢失。
 
 <p align="center">
-  <img src="docs/assets/case2-new-side-chat.png" alt="New Side Chat" width="100%" />
+  <img src="https://raw.githubusercontent.com/ziyu-agile/dsh-plugin-side-chat/main/docs/assets/case2-new-side-chat.png" alt="New Side Chat" width="100%" />
 </p>
 
 ---
