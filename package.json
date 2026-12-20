@@ -1,6 +1,9 @@
 {
-  "name": "dsh-plugin-side-chat",
+  "name": "@ziyu-agile/dsh-side-chat",
   "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Right-sidebar independent Agent Side Chat plugin for DeepSeek Harness with read-only main session context and Ask in Side Chat",
   "author": "ziyu-agile",
   "homepage": "https://github.com/ziyu-agile/dsh-plugin-side-chat#readme",

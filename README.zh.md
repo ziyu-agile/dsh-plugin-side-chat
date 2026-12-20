@@ -20,14 +20,19 @@
 ## 一键安装
 
 ```bash
+# 通过 npm 安装（推荐）
+dsh plugin --profile web add @ziyu-agile/dsh-side-chat
+
+# 或直接从 GitHub 安装
 dsh plugin --profile web add github:ziyu-agile/dsh-plugin-side-chat
+
 dsh web
 ```
 
 卸载：
 
 ```bash
-dsh plugin --profile web remove dsh-plugin-side-chat
+dsh plugin --profile web remove @ziyu-agile/dsh-side-chat
 ```
 
 ---
