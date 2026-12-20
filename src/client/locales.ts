@@ -1,0 +1,53 @@
+export const NS = 'sideChat' as const
+
+export const zh = {
+  'tab.title': '侧边对话',
+  'guide.title': '侧边对话',
+  'guide.description': '在右侧开启独立 Agent 对话，可选带入主会话只读上下文',
+  'shortcut.label': '打开侧边对话',
+  'shortcut.noSession': '请先打开一个主会话',
+  'selection.askInSideChat': '在侧边对话中提问',
+  'toolbar.new': '新建侧边对话',
+  'toolbar.delete': '移除当前侧边对话',
+  'toolbar.contextOn': '主会话上下文',
+  'toolbar.contextOff': '独立上下文',
+  'toolbar.contextTurns': '上下文 · {turns}轮',
+  'toolbar.contextTipOn': '当前侧边对话会自动读取主会话的只读上下文，不会写入主会话。点击关闭。',
+  'toolbar.contextTipOff': '当前侧边对话完全独立，不读取主会话上下文。点击开启。',
+  'toolbar.refreshContext': '刷新主会话上下文',
+  'state.loading': '正在准备侧边对话…',
+  'state.creating': '正在创建独立 Agent 侧边对话…',
+  'state.empty': '还没有侧边对话',
+  'state.emptyHint': '侧边对话拥有完整的独立 Agent 能力，不污染主会话记录。',
+  'state.startWithContext': '带入主会话上下文开始',
+  'state.startFresh': '新建空白侧边对话',
+  'state.error': '侧边对话加载失败：{message}',
+  'state.retry': '重试',
+} as const
+
+export const en: Record<keyof typeof zh, string> = {
+  'tab.title': 'Side Chat',
+  'guide.title': 'Side Chat',
+  'guide.description': 'Independent Agent chat in the right sidebar with optional read-only main session context',
+  'shortcut.label': 'Open Side Chat',
+  'shortcut.noSession': 'Open a main session first',
+  'selection.askInSideChat': 'Ask in Side Chat',
+  'toolbar.new': 'New side chat',
+  'toolbar.delete': 'Remove current side chat',
+  'toolbar.contextOn': 'Context: On',
+  'toolbar.contextOff': 'Context: Off',
+  'toolbar.contextTurns': 'Context ({turns})',
+  'toolbar.contextTipOn': 'Reads a read-only snapshot of the main session without modifying it. Click to turn off.',
+  'toolbar.contextTipOff': 'Completely isolated from the main session. Click to include read-only main context.',
+  'toolbar.refreshContext': 'Refresh main context',
+  'state.loading': 'Loading Side Chat…',
+  'state.creating': 'Creating independent Side Chat Agent…',
+  'state.empty': 'No side chat yet',
+  'state.emptyHint': 'Each side chat is a full independent Agent that never pollutes your main session.',
+  'state.startWithContext': 'Start with main context',
+  'state.startFresh': 'Start fresh side chat',
+  'state.error': 'Failed to load Side Chat: {message}',
+  'state.retry': 'Retry',
+}
+
+export type SideChatLocaleKey = keyof typeof zh
