@@ -1,107 +1,81 @@
-# dsh-plugin-side-chat
-
-> Right-sidebar **Side Chat** plugin for [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) — spin up independent, full-capability Agent chats right next to your main conversation with read-only main session context and zero context pollution.
-
-为 **DeepSeek Harness (DSH)** Web 端打造的右侧边栏 **Side Chat（侧边对话）** 插件：在主会话旁随时开启多个独立、具备完整工具调用能力的 Agent 侧边对话，自动带入主会话只读上下文，完全不污染主会话记录。
-
----
-
-## Screenshots / 产品截图
-
-### Ask in Side Chat — 划词一键追问
-
-Select any text in the main conversation to reveal **Ask in Side Chat** right next to **Quote text**. Clicking it opens a Side Chat tab in the Right Sidebar and automatically inserts the selected excerpt as a native Quote in the composer.
-
-在主会话中选中任意文字，划词浮条会在 **Quote** 右侧显示 **Ask in Side Chat / 在侧边对话中提问**；点击后自动打开右侧边栏 Side Chat 并将选中内容以原生引用插入输入框。
-
-![Ask in Side Chat](docs/assets/ask-in-side-chat.png)
-
-### New Side Chat — 多标签独立侧边对话
-
-Open one or multiple independent Side Chat tabs from the Right Sidebar `+` / Start screen or via `⌥⌘S` (`Ctrl+Alt+S` on Windows/Linux). Each tab inherits the main session's workspace automatically and persists per main session across reloads.
-
-通过右侧边栏 `+` 启动页或快捷键 `⌥⌘S`（Windows/Linux 为 `Ctrl+Alt+S`）可同时开启多个独立 Side Chat Tab，自动继承主会话所属项目 Workspace，刷新页面不丢失。
-
-![New Side Chat](docs/assets/new-side-chat.png)
+<div align="center">
+  <img src="docs/assets/icon.svg" alt="dsh-plugin-side-chat" width="64" height="64" />
+  <h1>dsh-plugin-side-chat</h1>
+  <p>
+    <strong>Side Chat for DeepSeek Harness (DSH)</strong><br />
+    在主会话旁随时开启独立 Agent 侧边对话，带入只读上下文，划词一键追问，不污染主会话。
+  </p>
+  <p>
+    <a href="https://github.com/ziyu-agile/dsh-plugin-side-chat/releases"><img src="https://img.shields.io/github/v/release/ziyu-agile/dsh-plugin-side-chat?style=flat-square&color=4d6bfe" alt="Release" /></a>
+    <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.0%20%3C0.3.0-1f2329?style=flat-square" alt="DSH Compatibility" />
+    <img src="https://img.shields.io/github/license/ziyu-agile/dsh-plugin-side-chat?style=flat-square" alt="License" />
+  </p>
+</div>
 
 ---
 
-## Features / 核心特性
-
-- **Full Independent Agent（完整独立 Agent）** — Reuses DSH's native Session, Agent loop, and embedded Conversation UI (`conversation.content`) with streaming markdown, reasoning blocks, tool execution, and approvals.
-- **Read-Only Main Session Context（只读主会话上下文）** — Dynamically injects a bounded read-only digest of the main conversation into the Side Chat Agent via `ctx.systemPrompt.context`, without ever writing to or mutating the main session.
-- **Ask in Side Chat（主会话划词追问）** — Integrates with DSH's `conversation.chat.selection-actions` slot to add an **Ask in Side Chat** button next to **Quote** (shown only in the main conversation).
-- **Multi-Tab & Workspace-Scoped（多标签 & 按项目隔离）** — Supports multiple concurrent Side Chat tabs per main session (`multiple: true`), auto-inherits the main session's workspace, and isolates Side Chat links strictly by `parentSessionId` (persisted in `$DSH_HOME/side-chat-links.json`).
-- **Zero Extra Chrome（极简原生体验）** — Clean full-height embedded chat directly under DSH's native Right Sidebar tab strip, styled with DSH's `--dsw-*` design tokens for light and dark themes.
-
----
-
-## Quick Start / 一键安装
-
-### Option 1: One-click install via DSH CLI (Recommended / 推荐)
-
-Install directly from GitHub into your `web` profile (prebuilt `lib/` is included, no build approval needed):
+## 一键安装 / Quick Install
 
 ```bash
 dsh plugin --profile web add github:ziyu-agile/dsh-plugin-side-chat
 dsh web
 ```
 
-To uninstall:
+卸载：
 
 ```bash
 dsh plugin --profile web remove dsh-plugin-side-chat
 ```
 
-### Option 2: Local Development (`--patch`)
+---
+
+## 使用场景 / Showcase
+
+### 1. 主会话划词 → `Ask in Side Chat`
+
+在主会话中选中任意文字，点击浮条中的 **Ask in Side Chat**，右侧边栏会自动打开一个独立的 Side Chat Tab，并将选中的片段以原生蓝色引用插入输入框，直接追问且完全不影响主会话上下文。
+
+<p align="center">
+  <img src="docs/assets/ask-in-side-chat.png" alt="Ask in Side Chat" width="100%" />
+</p>
+
+### 2. 右侧边栏一键新建多个独立 Side Chat
+
+点击右侧边栏的 **Side Chat** 按钮（或按快捷键 `⌥⌘S` / `Ctrl+Alt+S`），可随时为当前主会话打开一个或多个并排的独立 Side Chat Tab，自动继承主会话所属项目 Workspace，刷新页面不丢失。
+
+<p align="center">
+  <img src="docs/assets/new-side-chat.png" alt="New Side Chat" width="100%" />
+</p>
+
+---
+
+## 核心特性 / Features
+
+| 特性 | 说明 |
+|---|---|
+| **完整独立 Agent** | 复用 DSH 原生 Session / Agent 与嵌入式对话界面，支持流式输出、代码渲染、工具调用与权限审批 |
+| **只读主会话上下文** | 通过 `ctx.systemPrompt.context` 动态注入主会话只读摘要，Side Chat 理解主会话讨论内容，但绝不写入主会话 |
+| **划词追问** | 挂载到 DSH 原生 `conversation.chat.selection-actions` 槽位，主会话划词即可 `Ask in Side Chat` |
+| **多 Tab & 按项目隔离** | 支持右侧边栏同时开启多个 Side Chat Tab，自动继承主会话 Workspace，严格按主会话隔离持久化 |
+| **零额外侵入 UI** | 复用 DSH 原生右侧边栏 Tab 栏与主题 Token，深浅色模式无缝贴合 |
+
+---
+
+## 本地开发 / Development
 
 ```bash
 git clone https://github.com/ziyu-agile/dsh-plugin-side-chat.git
 cd dsh-plugin-side-chat
 pnpm install
-pnpm run build
-dsh plugin --profile web add .
-dsh web
+pnpm run build     # 构建 lib/index.js (Host) 与 lib/client.js (Web Client)
+pnpm test          # 运行单元测试与 Host API 集成测试
 ```
 
-Open the printed DSH Web URL:
-- Click **`+`** in the Right Sidebar → **Side Chat** (or press `⌥⌘S` / `Ctrl+Alt+S`) to open a new Side Chat tab.
-- Select any text in the main conversation and click **Ask in Side Chat** to quote and ask about it in a Side Chat tab.
-
----
-
-## Architecture / 架构概览
-
-```text
-dsh-plugin-side-chat
-├── src/index.ts                # Host Cordis plugin:
-│                               #   - ctx.systemPrompt.context ('side-chat:parent-context')
-│                               #   - ctx.webServer.register ('/api/side-chat', auth: 'required')
-├── src/host/store.ts           # Atomic JSON store (parentSessionId -> SideChatRecord[], tabBindings)
-├── src/host/context-digest.ts  # Read-only bounded transcript extractor from parent SessionEvents
-├── src/client/index.tsx        # Web Client Cordis plugin:
-│                               #   - ctx.sidebarRightTabs.register (kind: 'sidechat', multiple: true)
-│                               #   - sidebar.right.pane.tab / tab.title / side-chat.conversation
-│                               #   - conversation.chat.selection-actions ('ask-in-side-chat')
-│                               #   - Keyboard shortcut (sidechat.open)
-├── src/client/SideChatTab.tsx  # SideChatTab, SideChatTitle, SideChatConversationPanel, AskInSideChatSelectionAction
-├── scripts/build.mjs           # esbuild dual build (Node ESM lib/index.js + DSH __ModuleLoader__ lib/client.js)
-└── tests/side-chat.test.mjs    # Node built-in test suite
-```
-
----
-
-## Development & Testing / 开发与测试
+将本地开发版本链接到 DSH Web profile：
 
 ```bash
-# Typecheck
-pnpm run typecheck
-
-# Build lib/index.js and lib/client.js
-pnpm run build
-
-# Run unit & Host API integration tests
-pnpm test
+dsh plugin --profile web add .
+dsh web
 ```
 
 ## License
