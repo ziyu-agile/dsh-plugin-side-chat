@@ -1,6 +1,6 @@
 # Bundle patch layer applied automatically when installed via `dsh plugin add`:
-#   dsh plugin --profile web add @ziyu-agile/dsh-side-chat
+#   dsh plugin --profile web add @ziyu-swift/dsh-side-chat
 #   dsh plugin --profile web add github:ziyu-agile/dsh-plugin-side-chat
 - insert:
     - id: side-chat
-      name: '@ziyu-agile/dsh-side-chat'
+      name: '@ziyu-swift/dsh-side-chat'

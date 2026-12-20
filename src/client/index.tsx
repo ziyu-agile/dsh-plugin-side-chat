@@ -11,7 +11,7 @@ import {
   type TranslateFn,
 } from './SideChatTab.tsx'
 
-export const SIDE_CHAT_ID = '@ziyu-agile/dsh-side-chat'
+export const SIDE_CHAT_ID = '@ziyu-swift/dsh-side-chat'
 export const SIDE_CHAT_KIND = 'sidechat'
 
 interface ClientContextLike {

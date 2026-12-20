@@ -21,7 +21,7 @@
 
 ```bash
 # Via npm (recommended)
-dsh plugin --profile web add @ziyu-agile/dsh-side-chat
+dsh plugin --profile web add @ziyu-swift/dsh-side-chat
 
 # Or directly from GitHub
 dsh plugin --profile web add github:ziyu-agile/dsh-plugin-side-chat
@@ -32,7 +32,7 @@ dsh web
 To uninstall:
 
 ```bash
-dsh plugin --profile web remove @ziyu-agile/dsh-side-chat
+dsh plugin --profile web remove @ziyu-swift/dsh-side-chat
 ```
 
 ---

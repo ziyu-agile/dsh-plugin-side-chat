@@ -1,5 +1,5 @@
 {
-  "name": "@ziyu-agile/dsh-side-chat",
+  "name": "@ziyu-swift/dsh-side-chat",
   "version": "0.1.0",
   "publishConfig": {
     "access": "public"

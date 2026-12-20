@@ -1,4 +1,4 @@
-const STYLE_ID = '@ziyu-agile/dsh-side-chat/SideChat.css'
+const STYLE_ID = '@ziyu-swift/dsh-side-chat/SideChat.css'
 
 const CSS_TEXT = `
 .dsh-sidechat-root {
@@ -123,7 +123,7 @@ export function injectSideChatStyles(): void {
   if (typeof document === 'undefined') return
   if (document.querySelector(`style[data-plugin-css=${JSON.stringify(STYLE_ID)}]`) !== null) return
   const tag = document.createElement('style')
-  tag.dataset.plugin = '@ziyu-agile/dsh-side-chat'
+  tag.dataset.plugin = '@ziyu-swift/dsh-side-chat'
   tag.dataset.pluginCss = STYLE_ID
   tag.textContent = CSS_TEXT
   document.head.appendChild(tag)
