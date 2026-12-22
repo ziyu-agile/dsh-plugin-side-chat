@@ -47,7 +47,15 @@ Highlight any phrase in the main conversation and click **Ask in Side Chat** nex
   <img src="https://raw.githubusercontent.com/ziyu-agile/dsh-plugin-side-chat/main/docs/assets/case1-ask-in-side-chat.png" alt="Ask in Side Chat" width="100%" />
 </p>
 
-### 2. Open multiple independent Side Chats from the Right Sidebar
+### 2. One-click Header Button, `/side` / `/btw` Commands & Calm Empty State
+
+Launch a Side Chat from the main conversation header icon, type `/side` or `/btw` in the composer, or press `⌥⌘S` (`Ctrl+Alt+S`). Fresh tabs greet you with a calm, distraction-free empty state and immediately inherit the project workspace.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ziyu-agile/dsh-plugin-side-chat/main/docs/assets/case3-empty-and-header.png" alt="Header Button & Calm Empty State" width="100%" />
+</p>
+
+### 3. Open multiple independent Side Chats from the Right Sidebar
 
 Click **Side Chat** in the Right Sidebar Start view (or press `⌥⌘S` / `Ctrl+Alt+S`) to launch one or more independent Side Chat tabs side-by-side. Each tab automatically inherits the main session's workspace and persists across reloads.
 
@@ -65,7 +73,8 @@ Click **Side Chat** in the Right Sidebar Start view (or press `⌥⌘S` / `Ctrl+
 | **Read-Only Main Context** | Dynamically injects a bounded read-only digest of the main conversation via `ctx.systemPrompt.context` without ever modifying the main session |
 | **Ask in Side Chat** | Registers into DSH's native `conversation.chat.selection-actions` slot right beside **Quote text** |
 | **Multi-Tab & Workspace-Scoped** | Supports multiple Side Chat tabs per main session, auto-inherits the project workspace, and isolates persistence by main session |
-| **Native Minimal UI** | Sits directly inside DSH's Right Sidebar tab strip using `--dsw-*` design tokens for seamless light/dark theming |
+| **5 Native Entry Points** | Main header button, `/side` & `/btw` slash commands, text-selection `Ask in Side Chat`, Right Sidebar `+`, and `⌥⌘S` / `Ctrl+Alt+S` |
+| **Native Minimal UI** | Calm Antigravity-style empty state + zero extra chrome, styled with DSH `--dsw-*` tokens for light/dark themes |
 
 ---
 

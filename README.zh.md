@@ -47,7 +47,15 @@ dsh plugin --profile web remove @ziyu-swift/dsh-side-chat
   <img src="https://raw.githubusercontent.com/ziyu-agile/dsh-plugin-side-chat/main/docs/assets/case1-ask-in-side-chat.png" alt="Ask in Side Chat" width="100%" />
 </p>
 
-### 2. 右侧边栏一键新建多个独立 Side Chat
+### 2. 顶栏一键入口、`/side` & `/btw` 斜杠命令与极简空态
+
+点击主会话右上角顶栏图标、在输入框输入 `/side` 或 `/btw`，或按 `⌥⌘S`（Windows/Linux 为 `Ctrl+Alt+S`），即可秒开一个带极简空态引导的独立 Side Chat，自动继承主会话所属项目 Workspace。
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ziyu-agile/dsh-plugin-side-chat/main/docs/assets/case3-empty-and-header.png" alt="顶栏入口与极简空态" width="100%" />
+</p>
+
+### 3. 右侧边栏一键新建多个独立 Side Chat
 
 点击右侧边栏启动页中的 **Side Chat** 按钮（或按快捷键 `⌥⌘S` / `Ctrl+Alt+S`），可随时为当前主会话并排开启多个独立 Side Chat Tab，自动继承主会话所属项目 Workspace，刷新页面不丢失。
 
@@ -65,7 +73,8 @@ dsh plugin --profile web remove @ziyu-swift/dsh-side-chat
 | **只读主会话上下文** | 通过 `ctx.systemPrompt.context` 动态注入主会话只读摘要，Side Chat 理解主会话讨论内容，但绝不写入主会话 |
 | **划词追问** | 挂载到 DSH 原生 `conversation.chat.selection-actions` 槽位，主会话划词即可 `Ask in Side Chat` |
 | **多 Tab & 按项目隔离** | 支持右侧边栏同时开启多个 Side Chat Tab，自动继承主会话 Workspace，严格按主会话隔离持久化 |
-| **零额外侵入 UI** | 复用 DSH 原生右侧边栏 Tab 栏与主题 Token，深浅色模式无缝贴合 |
+| **5 种原生入口** | 主会话顶栏按钮、`/side` & `/btw` 斜杠命令、主会话划词 `Ask in Side Chat`、右侧边栏 `+`、快捷键 `⌥⌘S` |
+| **零额外侵入 UI** | 对标 Antigravity 的居中极简空态引导，复用 DSH 原生 Tab 栏与 `--dsw-*` 主题 Token，深浅色无缝贴合 |
 
 ---
 
