@@ -2,8 +2,11 @@ import { NS, en, zh } from './locales.ts'
 import { injectSideChatStyles } from './styles.ts'
 import {
   AskInSideChatSelectionAction,
+  HeaderSideChatButton,
+  isKnownSideChatSession,
   SideChatConversationPanel,
   SideChatGuideIcon,
+  SideChatIcon,
   SideChatTab,
   SideChatTitle,
   type ClientSessionsService,
@@ -33,12 +36,7 @@ interface ClientContextLike {
     inject(slotName: string, fn: () => () => void): () => void
     register(options: Record<string, unknown>, component: unknown): () => void
   }
-  inject(services: readonly string[], fn: (scope: {
-    readonly shortcuts: {
-      register(definition: Record<string, unknown>): () => void
-    }
-    effect(fn: () => void | (() => void), label?: string): void
-  }) => void): void
+  inject(services: readonly string[], fn: (scope: Record<string, any>) => void): void
   effect(fn: () => void | (() => void), label?: string): void
 }
 
@@ -119,9 +117,49 @@ export function apply(ctx: ClientContextLike): void {
     locale: NS,
   }, SideChatTitle)), 'dsh-plugin-side-chat: tab title')
 
+  ctx.inject(['commandUi'], (scope) => {
+    scope.effect(() => scope.commandUi.register({
+      name: 'side',
+      label: () => t('command.side.label'),
+      description: () => t('command.side.description'),
+      icon: SideChatIcon,
+      available: (session: { sessionId: string }) => !isKnownSideChatSession(session.sessionId),
+      ui: {
+        kind: 'action',
+        run: () => {
+          ctx.sidebarRight.openTab(SIDE_CHAT_KIND)
+        },
+      },
+    }), 'dsh-plugin-side-chat: /side command')
+
+    scope.effect(() => scope.commandUi.register({
+      name: 'btw',
+      label: () => t('command.btw.label'),
+      description: () => t('command.btw.description'),
+      icon: SideChatIcon,
+      available: (session: { sessionId: string }) => !isKnownSideChatSession(session.sessionId),
+      ui: {
+        kind: 'action',
+        run: () => {
+          ctx.sidebarRight.openTab(SIDE_CHAT_KIND)
+        },
+      },
+    }), 'dsh-plugin-side-chat: /btw command')
+  })
+
   ctx.effect(() => ctx.slots.inject('side-chat.conversation', () => ctx.slots.register({
     name: 'side-chat.conversation',
+    locale: NS,
   }, SideChatConversationPanel)), 'dsh-plugin-side-chat: conversation panel')
+
+  ctx.effect(() => ctx.slots.inject('conversation.session.header.utilities', () => ctx.slots.register({
+    name: 'conversation.session.header.utilities',
+    id: 'open-side-chat',
+    locale: NS,
+    inject: () => ({
+      sidebarRight: ctx.sidebarRight,
+    }),
+  }, HeaderSideChatButton)), 'dsh-plugin-side-chat: header button')
 
   ctx.effect(() => ctx.slots.inject('conversation.chat.selection-actions', () => ctx.slots.register({
     name: 'conversation.chat.selection-actions',

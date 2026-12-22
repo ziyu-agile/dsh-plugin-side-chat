@@ -93,6 +93,75 @@ const CSS_TEXT = `
 .dsh-sidechat-title-icon {
   flex: none;
   margin-right: 4px;
+  vertical-align: -2px;
+}
+
+.dsh-sidechat-header-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-sm, 6px);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, #646a73);
+  cursor: pointer;
+  flex: none;
+  transition: background 0.12s, color 0.12s;
+}
+
+.dsh-sidechat-header-btn:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-primary, inherit);
+  outline: none;
+}
+
+@media (hover: hover) {
+  .dsh-sidechat-header-btn:hover {
+    background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.05));
+    color: var(--dsw-alias-label-primary, inherit);
+  }
+}
+
+.dsh-sidechat-empty-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 24px 28px 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.dsh-sidechat-empty-icon {
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+  opacity: 0.78;
+  margin-bottom: 2px;
+}
+
+.dsh-sidechat-empty-headline {
+  margin: 0;
+  max-width: 280px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 450;
+  color: var(--dsw-alias-label-tertiary, #8f959e);
+}
+
+.dsh-sidechat-empty-sub {
+  margin: 0;
+  max-width: 280px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-quaternary, #6b7280);
 }
 
 .dsh-sidechat-selection-action {

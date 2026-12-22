@@ -82,6 +82,32 @@ export function SideChatIcon({ size = 15, className }: { size?: number; classNam
   )
 }
 
+export function SideChatPlusIcon({ size = 16, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M3 4.25C3 3.2835 3.7835 2.5 4.75 2.5H13.25C14.2165 2.5 15 3.2835 15 4.25V10.75C15 11.7165 14.2165 12.5 13.25 12.5H6.85L3.85 15C3.48 15.3 3 15.04 3 14.58V4.25Z"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M6.25 6.5H11.75M6.25 9H9.25M12.25 7.75V10.75M10.75 9.25H13.75"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 export function SideChatGuideIcon() {
   return (
     <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -103,8 +129,40 @@ export function FixedChatConversationView(props: {
 const tabTitleMap = new Map<string, string>()
 const tabTitleListeners = new Set<() => void>()
 
-/** Tracks active Side Chat session IDs so selection actions only appear in the main conversation. */
+/** Tracks active Side Chat session IDs so main-chat actions only appear in the main conversation. */
 const knownSideChatSessionIds = new Set<string>()
+
+export function isKnownSideChatSession(sessionId: string): boolean {
+  return knownSideChatSessionIds.has(sessionId)
+}
+
+export interface HeaderSideChatButtonProps {
+  sessionId: string
+  sidebarRight: {
+    openTab(kind: string, options?: { readonly params?: Record<string, unknown> }): void
+  }
+  t: TranslateFn
+}
+
+/** Quick-open Side Chat button in the main conversation header utility bar. */
+export function HeaderSideChatButton({ sessionId, sidebarRight, t }: HeaderSideChatButtonProps) {
+  if (knownSideChatSessionIds.has(sessionId)) return null
+  const label = t('header.openTip')
+  return (
+    <button
+      type="button"
+      className="dsh-sidechat-header-btn"
+      title={label}
+      aria-label={label}
+      data-header-open-side-chat=""
+      onClick={() => {
+        sidebarRight.openTab('sidechat')
+      }}
+    >
+      <SideChatPlusIcon size={16} />
+    </button>
+  )
+}
 
 export interface AskInSideChatSelectionActionProps {
   sessionId: string
@@ -176,6 +234,7 @@ export function SideChatConversationPanel(props: {
   inputActions?: {
     insertQuote(text: string): boolean
   }
+  t: TranslateFn
   useSession: <T>(selector: (value: {
     blank: boolean
     awaitingFirstTurn: boolean
@@ -192,7 +251,7 @@ export function SideChatConversationPanel(props: {
   ) => React.ReactNode
 }) {
   const {
-    sessionId, pendingQuote, onQuoteConsumed, inputActions,
+    sessionId, pendingQuote, onQuoteConsumed, inputActions, t,
     useSession, useConversation, useSessions, renderFactorySlot,
   } = props
   const session = useSession(value => value)
@@ -203,6 +262,7 @@ export function SideChatConversationPanel(props: {
   const shellPhase = active ? 'active' : session.promptAttempted ? 'engaging' : 'blank'
   const summaryBlank = useSessions(state => state.byId[sessionId]?.blank)
   const settling = shellPhase === 'blank' && session.openState === 'loading' && summaryBlank !== true
+  const showEmpty = shellPhase === 'blank' && !settling
   // Always keep `hero: false` so Side Chat skips the "Choose workspace" hero banner
   // and immediately shows a clean chat surface with the main session's workspace inherited.
   const phase = settling ? 'settling' : 'active'
@@ -233,14 +293,25 @@ export function SideChatConversationPanel(props: {
     }
   }, [pendingQuote, inputActions, settling, onQuoteConsumed])
 
-  return renderFactorySlot('conversation.content', {
-    variant: 'embedded',
-    phase,
-    hero: false,
-    onWorkspaceSelected: async () => {},
-  }, {
-    slots: { views: FixedChatConversationView },
-  })
+  return (
+    <>
+      {showEmpty && (
+        <div className="dsh-sidechat-empty-overlay" data-side-chat-empty="">
+          <SideChatPlusIcon size={24} className="dsh-sidechat-empty-icon" />
+          <p className="dsh-sidechat-empty-headline">{t('empty.headline')}</p>
+          <p className="dsh-sidechat-empty-sub">{t('empty.sub')}</p>
+        </div>
+      )}
+      {renderFactorySlot('conversation.content', {
+        variant: 'embedded',
+        phase,
+        hero: false,
+        onWorkspaceSelected: async () => {},
+      }, {
+        slots: { views: FixedChatConversationView },
+      })}
+    </>
+  )
 }
 
 export interface SideChatTabProps {

@@ -93,6 +93,9 @@ export function buildParentContextDigest(
     totalChars += clipped.length
   }
 
+  const totalTurns = entries.filter(e => e.role === 'User').length || entries.length
+  const keptTurns = formatted.filter(block => block.startsWith('### User\n')).length || formatted.length
+
   const header = [
     '<side_chat_main_session_context readonly="true">',
     'You are an independent Agent running inside the Right Sidebar "Side Chat" panel alongside the user\'s main conversation.',
@@ -101,18 +104,16 @@ export function buildParentContextDigest(
     '- Answer the user\'s side questions independently and concisely.',
     '- Your replies stay inside this Side Chat and do NOT appear in or modify the main conversation.',
     '- You have full access to your own tools in the workspace when needed.',
-    truncated ? '- (Earlier turns of the main conversation were omitted to fit the context budget.)' : '',
+    truncated ? `- (Showing the latest ${keptTurns} of ${totalTurns} turns from the main conversation to fit the context budget.)` : '',
     '',
     formatted.join('\n\n'),
     '</side_chat_main_session_context>',
   ].filter(line => line !== '').join('\n')
 
-  const turnCount = entries.filter(e => e.role === 'User').length || entries.length
-
   return {
     text: header,
     summary: {
-      turnCount,
+      turnCount: totalTurns,
       charCount: header.length,
       hasContext: true,
     },
