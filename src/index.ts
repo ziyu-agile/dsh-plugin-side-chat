@@ -152,12 +152,17 @@ export function apply(ctx: MinimalContext, config: SideChatConfig = {}): void {
   }), 'side-chat: parent context provider')
 
   // 2. Authenticated HTTP API under /api/side-chat
-  // `auth: 'required'` delegates Host/Origin & signed browser cookie verification to DSH WebServer.
+  // `auth: 'required'` delegates Host/Origin & signed browser cookie verification to DSH WebServer (>=0.2.3),
+  // and we fail closed if `peer` is absent.
   ctx.effect(() => ctx.webServer.register({
     kind: 'prefix',
     path: API_PREFIX,
     auth: 'required',
-    handler: async (req, res) => {
+    handler: async (req, res, peer) => {
+      if (peer === undefined) {
+        sendJson(res, 401, { error: 'Unauthorized' })
+        return
+      }
       const method = (req.method || 'GET').toUpperCase()
       const url = new URL(req.url || '/', 'http://localhost')
       const subPath = url.pathname.slice(API_PREFIX.length) || '/'

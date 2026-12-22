@@ -130,7 +130,7 @@ test('Host plugin registers HTTP API and systemPrompt.context provider', async (
     assert.ok(promptProvider, 'systemPrompt.context should be registered')
     assert.ok(routeHandler, 'webServer route should be registered')
 
-    async function callApi(method, url, body) {
+    async function callApi(method, url, body, { authenticated = true } = {}) {
       const req = Readable.from(body ? [JSON.stringify(body)] : [])
       req.method = method
       req.url = url
@@ -141,9 +141,13 @@ test('Host plugin registers HTTP API and systemPrompt.context provider', async (
         writeHead: (s) => { status = s },
         end: (chunk) => { raw += chunk || '' },
       }
-      await routeHandler(req, res)
+      await routeHandler(req, res, authenticated ? { id: 'test-peer' } : undefined)
       return { status, json: JSON.parse(raw) }
     }
+
+    // Fail-closed when peer is missing
+    const unauth = await callApi('GET', '/api/side-chat/sessions?parent=main-1', undefined, { authenticated: false })
+    assert.equal(unauth.status, 401)
 
     // Create side chat
     const created = await callApi('POST', '/api/side-chat/sessions', {

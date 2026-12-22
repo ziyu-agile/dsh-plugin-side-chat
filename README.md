@@ -10,7 +10,7 @@
   </p>
   <p>
     <a href="https://github.com/ziyu-agile/dsh-plugin-side-chat/releases"><img src="https://img.shields.io/github/v/release/ziyu-agile/dsh-plugin-side-chat?style=flat-square&color=4d6bfe" alt="Release" /></a>
-    <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.0%20%3C0.3.0-1f2329?style=flat-square" alt="DSH Compatibility" />
+    <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.3%20%3C0.3.0-1f2329?style=flat-square" alt="DSH Compatibility" />
     <img src="https://img.shields.io/github/license/ziyu-agile/dsh-plugin-side-chat?style=flat-square" alt="License" />
   </p>
 </div>
