@@ -1,6 +1,6 @@
 {
   "name": "@ziyu-swift/dsh-side-chat",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publishConfig": {
     "access": "public"
   },
@@ -31,7 +31,7 @@
     "./package.json": "./package.json"
   },
   "engines": {
-    "dsh": ">=0.2.3 <0.3.0"
+    "dsh": ">=0.2.3 <0.4.0"
   },
   "dsh": {
     "bundle": {

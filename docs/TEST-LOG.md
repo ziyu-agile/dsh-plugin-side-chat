@@ -35,3 +35,15 @@ Tracks every live end-to-end test round against local DSH Web (`1440x900`), bugs
   - Both `/side` (`Side Chat`) and `/btw` (`Side Question (/btw)`) appear in main composer `/` menu (hidden inside Side Chat).
   - Executing `/btw` opens a new Side Chat tab and focuses its composer while leaving main session untouched (`1 turns 1 steps`).
 - **Console & Network**: **0 console errors**, **0 failed HTTP requests (`>= 400`)**.
+
+---
+
+## Round 3 — 2026-12-23 (`DSH 0.3.0-rc.4` Compatibility & Route Admission Smoke Test)
+
+- **Target**: Isolated `@deepseek-ai/dsh@0.3.0-rc.4` on port `3190`, `@ziyu-swift/dsh-side-chat@0.2.1` (`engines.dsh: ">=0.2.3 <0.4.0"`)
+- **Result**: **ALL PASS**
+  - `dsh plugin --profile web add`: installed cleanly with 0 warnings; `--dump-config` confirmed `# == @ziyu-swift/dsh-side-chat`.
+  - `dsh web` startup: `[side-chat] Plugin loaded` with 0 activation warnings and 0 failed fibers.
+  - Route admission: unauthenticated `GET /api/side-chat/sessions?parent=test` returned `HTTP 401`; authenticated browser cookie session returned `HTTP 200` with valid JSON.
+  - Web boot graph: `window.__DSH_BOOT__` included `@ziyu-swift/dsh-side-chat` cleanly.
+
